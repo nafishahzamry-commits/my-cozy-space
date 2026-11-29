@@ -5,15 +5,20 @@ import { useT } from '../lib/i18n.js';
 
 export function Modal({ title, onClose, children, wide, footer }) {
   const ref = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  // run once when the window opens (not on every re-render, which used to steal focus and hide the iPhone keyboard)
   useEffect(() => {
-    const k = (e) => e.key === 'Escape' && onClose();
+    const k = (e) => e.key === 'Escape' && closeRef.current();
     window.addEventListener('keydown', k);
-    ref.current?.querySelector('input,textarea,select,button')?.focus({ preventScroll: true });
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if (touch) ref.current?.focus({ preventScroll: true });
+    else ref.current?.querySelector('input,textarea,select')?.focus({ preventScroll: true });
     return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  }, []);
   return createPortal(
     <div className="modal-back" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={'modal paper' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label={title} ref={ref}>
+      <div className={'modal paper' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label={title} ref={ref} tabIndex={-1}>
         <span className="washi washi-tl" />
         <header className="modal-head">
           <h2 className="hand">{title}</h2>
