@@ -20,7 +20,6 @@ export default function Hero({ onFocus, onSettings, onFullscreen, canFullscreen 
       <span className="washi washi-tr" />
       <span className="clip" aria-hidden />
       <div className="hero-left">
-        <p className="brand hand">My Cozy Space <span>by Omma Sha</span></p>
         <h1 className="greet">{t('greet_' + period)}{settings.name ? <>, <b>{settings.name}</b></> : ''} <span className="heart">♡</span></h1>
         <p className="tagline">{t('tagline')}</p>
       </div>

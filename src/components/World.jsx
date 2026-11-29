@@ -65,7 +65,6 @@ export default function World({ env }) {
       <Deco name="flower_basket" className="d-basket sway" />
       <div className="d-lantern"><Deco name="lantern" className="" /><span className="glow" /></div>
       <Deco name="bench" className="d-bench hide-sm" />
-      <Deco name="garden_sign" className="d-sign" />
       <Deco name="stump" className="d-stump hide-sm" />
       <Deco name="rocks" className="d-rocks" />
 
