@@ -1,4 +1,5 @@
 import { useEffect, useRef, createContext, useContext, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Icon from './Icons.jsx';
 import { useT } from '../lib/i18n.js';
 
@@ -10,7 +11,7 @@ export function Modal({ title, onClose, children, wide, footer }) {
     ref.current?.querySelector('input,textarea,select,button')?.focus({ preventScroll: true });
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
-  return (
+  return createPortal(
     <div className="modal-back" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={'modal paper' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label={title} ref={ref}>
         <span className="washi washi-tl" />
@@ -21,7 +22,8 @@ export function Modal({ title, onClose, children, wide, footer }) {
         <div className="modal-body">{children}</div>
         {footer && <footer className="modal-foot">{footer}</footer>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

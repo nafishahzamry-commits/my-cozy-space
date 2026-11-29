@@ -23,6 +23,7 @@ function DuaCard({ d, fav, onFav, onCopy, onDelete, compact }) {
       {d.rumi && <p className="rumi">{d.rumi}</p>}
       <p className="meaning">{lang === 'en' && d.en ? d.en : d.ms}</p>
       {d.ref && <p className="ref">— {d.ref}</p>}
+      {d.note && <p className="dua-note">{lang === 'en' && d.note_en ? d.note_en : d.note}</p>}
     </article>
   );
 }
@@ -60,7 +61,7 @@ export default function Dua() {
     if (cat === 'fav' && !favs.includes(x.id)) return false;
     if (cat === 'mine' && x.type !== 'personal') return false;
     if (!['all', 'fav', 'mine'].includes(cat) && !(x.cats || []).includes(cat)) return false;
-    if (q && !`${x.rumi} ${x.ms} ${x.en} ${x.ref} ${x.ar}`.toLowerCase().includes(q.toLowerCase())) return false;
+    if (q && !`${x.rumi} ${x.ms} ${x.en} ${x.ref} ${x.ar} ${x.note || ''} ${(x.cats || []).map((c) => t('c_' + c)).join(' ')}`.toLowerCase().includes(q.toLowerCase())) return false;
     return true;
   });
 
