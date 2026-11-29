@@ -7,6 +7,7 @@ import { download } from '../lib/events.js';
 import { askNotif, notifGranted, notifSupported } from '../lib/notify.js';
 import Icon from './Icons.jsx';
 import { Modal, Seg, Toggle, Confirm, useToast } from './ui.jsx';
+import Wallpaper from './Wallpaper.jsx';
 
 export default function Settings({ onClose }) {
   const { settings, setSettings, bumpPhotos } = useApp();
@@ -14,6 +15,7 @@ export default function Settings({ onClose }) {
   const toast = useToast();
   const fileRef = useRef(null);
   const [confirm, setConfirm] = useState(null);
+  const [wp, setWp] = useState(false);
   const set = (patch) => setSettings((s) => ({ ...s, ...patch }));
 
   const widgets = settings.widgets;
@@ -85,6 +87,11 @@ export default function Settings({ onClose }) {
         </section>
 
         <section>
+          <h3>{t('wp_title')}</h3>
+          <button className="btn ghost" onClick={() => setWp(true)}><Icon name="bell" size={16} />{t('wp_open')}</button>
+        </section>
+
+        <section>
           <h3>{t('s_widgets')}</h3>
           <p className="muted small">{t('s_widgets_hint')}</p>
           <ul className="w-order">
@@ -122,6 +129,7 @@ export default function Settings({ onClose }) {
           <p className="muted small">{t('s_install_hint')}</p>
         </section>
       </div>
+      {wp && <Wallpaper onClose={() => setWp(false)} />}
       {confirm && <Confirm text={confirm.text} danger={confirm.danger} onNo={() => setConfirm(null)} onYes={() => { const f = confirm.onYes; setConfirm(null); f(); }} />}
     </Modal>
   );
