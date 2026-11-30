@@ -63,7 +63,8 @@ img { -webkit-user-drag: none; user-select: none; }
 /* Home Screen app on iPad/iPhone: the system reports a viewport shorter than the screen,
    which left an empty strip at the bottom. The large-viewport unit covers the whole screen. */
 @media (display-mode: standalone) {
-  .app { bottom: auto; height: 100vh; height: 100lvh; }
+  html, body, #root { height: var(--app-h, 100%); }
+  .app { bottom: auto; height: var(--app-h, 100%); }
 }
 .bg {
   position: absolute; inset: 0; z-index: 0;

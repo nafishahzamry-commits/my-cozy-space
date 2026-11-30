@@ -23,5 +23,18 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 
-// iPad/iPhone Home Screen apps sometimes keep the old size after rotating; nudge a re-layout.
-window.addEventListener('orientationchange', () => setTimeout(() => window.scrollTo(0, 0), 350));
+// iPad/iPhone Home Screen apps report a viewport shorter than the screen (by the status bar),
+// which left an empty strip at the bottom. Size the app to the real screen instead.
+function fitHomeScreenApp() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const root = document.documentElement.style;
+  if (!standalone) { root.removeProperty('--app-h'); return; }
+  const landscape = innerWidth > innerHeight;
+  const screenH = landscape ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+  const missing = screenH - innerHeight;
+  if (missing > 0 && missing <= 60) root.setProperty('--app-h', screenH + 'px');
+  else root.removeProperty('--app-h');
+}
+fitHomeScreenApp();
+addEventListener('resize', fitHomeScreenApp);
+addEventListener('orientationchange', () => setTimeout(() => { fitHomeScreenApp(); scrollTo(0, 0); }, 350));
