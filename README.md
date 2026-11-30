@@ -15,7 +15,7 @@ A cozy personal dashboard (laptop + iPad) with a live animated teddy-bear world,
 - Habit & water tracker with editable habits and targets
 - Sticky notes (quick, shopping list, reminders, ideas, thoughts), colours, pin, reminders (browser notifications when allowed)
 - Polaroid photo slideshow (photos stored in IndexedDB on the device)
-- Ambient sounds (rain, fireplace, forest birds, ocean, cafe) synthesised live with Web Audio — original, no audio files, never autoplays
+- Ambient sounds (rain, fireplace, forest birds, ocean, cafe): real public-domain field recordings, looped seamlessly, never autoplay
 - Animated cozy world: bears blink, walk, wave and bob; sleep at night; orange cat strolls; bunny hops; butterflies, clouds, falling leaves, stars, lantern glow
 - Morning / afternoon / evening / night environments (auto or manual), 6 backgrounds
 - Settings: name, language, clock format, widgets on/off + reorder, background, animation on/off, speed, reduced motion
@@ -42,6 +42,14 @@ The service worker (offline + install) only runs on HTTPS.
 ## Assets
 All characters, backgrounds and decorations come from the supplied *My Cozy Space* asset pack (`public/assets/`).
 Small cropped assets had their backgrounds removed; walk/hop frames were cleaned, aligned and packed into sprite strips.
+
+## Sound credits (all public domain)
+Trimmed into seamless loops, hum-filtered and loudness-matched; files in `public/sounds/`.
+- Rain — "Rain (1).ogg", Wikimedia Commons, public domain
+- Fireplace — Piotrek Zyla, "fireplace hiss and crackling" (radio aporee, archive.org `aporee_60408_69385`), Public Domain Mark
+- Forest birds — U.S. National Park Service / Jennifer Jerrett, "Dawn Chorus", Yellowstone Sound Library (archive.org `nps-yell-sounds-dawn-chorus`), public domain
+- Ocean waves — Josue Amador, surf at Chuburná, Mexico (radio aporee, archive.org `aporee_61695_70974`), Public Domain Mark
+- Cafe — dokmwc, Portland coffee shop (radio aporee, archive.org `aporee_70303_81915`), Public Domain Mark
 
 ## Live site (GitHub Pages)
 The built app is in `docs/` and is served by GitHub Pages from **main → /docs**:

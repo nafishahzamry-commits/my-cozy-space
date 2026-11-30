@@ -3,7 +3,7 @@ import { usePersist } from '../lib/store.js';
 import { useT } from '../lib/i18n.js';
 import { startSound, stopSound, setMasterVolume, isPlaying } from '../lib/sound.js';
 import Icon from './Icons.jsx';
-import { Widget } from './ui.jsx';
+import { Widget, useToast } from './ui.jsx';
 
 const SOUNDS = [['rain', 'drop'], ['fire', 'sparkle'], ['birds', 'leaf'], ['ocean', 'sun'], ['cafe', 'heart']];
 
@@ -11,13 +11,21 @@ export default function Sound() {
   const { t } = useT();
   const [vol, setVol] = usePersist('soundVol', 0.6);
   const [muted, setMuted] = useState(false);
+  const [busy, setBusy] = useState([]);
+  const toast = useToast();
   const [on, setOn] = useState(() => SOUNDS.map(([s]) => s).filter(isPlaying)); // never autoplay: starts empty
 
   useEffect(() => { if (on.length) setMasterVolume(muted ? 0 : vol); }, [vol, muted, on.length]);
 
   const toggle = (s) => {
     if (on.includes(s)) { stopSound(s); setOn((l) => l.filter((x) => x !== s)); }
-    else { startSound(s, muted ? 0 : vol); setOn((l) => [...l, s]); }
+    else {
+      setOn((l) => [...l, s]); setBusy((l) => [...l, s]);
+      startSound(s, muted ? 0 : vol).then((ok) => {
+        setBusy((l) => l.filter((x) => x !== s));
+        if (!ok) { setOn((l) => l.filter((x) => x !== s)); toast(t('sound_fail'), 'music'); }
+      });
+    }
   };
   const stopAll = () => { on.forEach(stopSound); setOn([]); };
 
@@ -28,7 +36,8 @@ export default function Sound() {
           <button key={s} className={'sound-btn' + (on.includes(s) ? ' on' : '')} aria-pressed={on.includes(s)} onClick={() => toggle(s)}>
             <span className="sound-ic"><Icon name={on.includes(s) ? 'pause' : ic} size={18} /></span>
             <span>{t('s_' + s)}</span>
-            {on.includes(s) && <span className="eq" aria-hidden><i /><i /><i /></span>}
+            {on.includes(s) && !busy.includes(s) && <span className="eq" aria-hidden><i /><i /><i /></span>}
+            {busy.includes(s) && <span className="eq loading" aria-hidden>…</span>}
           </button>
         ))}
       </div>
