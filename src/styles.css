@@ -32,7 +32,7 @@ html, body, #root { height: 100%; margin: 0; }
 body {
   font-family: var(--f-ui);
   color: var(--ink);
-  background: var(--cream);
+  background: #5b4a2c; /* grass tone: any edge the system leaves uncovered blends with the garden */
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overflow: hidden;
@@ -57,6 +57,14 @@ img { -webkit-user-drag: none; user-select: none; }
   overflow: hidden;
 }
 .app.focus { grid-template-columns: minmax(0, 1fr); }
+/* soft band behind the iPhone/iPad status bar so its white clock and battery stay readable */
+.app::after { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); z-index: 40; pointer-events: none;
+  background: linear-gradient(180deg, rgba(52, 34, 24, 0.55), rgba(52, 34, 24, 0.3)); }
+/* Home Screen app on iPad/iPhone: the system reports a viewport shorter than the screen,
+   which left an empty strip at the bottom. The large-viewport unit covers the whole screen. */
+@media (display-mode: standalone) {
+  .app { bottom: auto; height: 100vh; height: 100lvh; }
+}
 .bg {
   position: absolute; inset: 0; z-index: 0;
   background-size: cover; background-position: center bottom; background-repeat: no-repeat;
@@ -95,7 +103,7 @@ img { -webkit-user-drag: none; user-select: none; }
 /* ---------- rail ---------- */
 .rail {
   grid-column: 1; grid-row: 1; z-index: 3;
-  margin: 14px 0 12px 12px; padding: 10px 0;
+  margin: calc(14px + env(safe-area-inset-top, 0px)) 0 12px max(12px, env(safe-area-inset-left, 0px)); padding: 10px 0;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   overflow-y: auto; scrollbar-width: none;
   border-radius: 26px;
@@ -115,7 +123,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .main {
   grid-column: 2; grid-row: 1; z-index: 2;
   overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
-  padding: 14px 16px 10px 16px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px 16px;
   scroll-padding-top: 16px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin; scrollbar-color: rgba(137, 102, 77, 0.45) transparent;

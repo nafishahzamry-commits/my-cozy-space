@@ -22,3 +22,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.register('./sw.js').catch(() => { /* not available here */ });
   });
 }
+
+// iPad/iPhone Home Screen apps sometimes keep the old size after rotating; nudge a re-layout.
+window.addEventListener('orientationchange', () => setTimeout(() => window.scrollTo(0, 0), 350));
