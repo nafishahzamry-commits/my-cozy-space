@@ -34,7 +34,7 @@ function decode(data) {
 function loadBuffer(name) {
   if (buffers[name]) return Promise.resolve(buffers[name]);
   if (!loading[name]) {
-    loading[name] = fetch(`./sounds/amb_${name}.m4a`)
+    loading[name] = fetch(`./sounds/amb_${name}.mp4`)
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(decode)
       .then((b) => { buffers[name] = b; return b; })
